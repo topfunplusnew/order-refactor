@@ -94,3 +94,31 @@
 .el-dropdown .el-dropdown-link{
   color: var(--el-color-primary) !important;
 }
+
+
+// ========================表格样式覆盖=======================
+// 调整表格行高
+.el-table {
+  --el-table-row-height: 40px;
+  
+  .el-table__body {
+    tr {
+      td {
+        padding: 8px 0;
+      }
+    }
+  }
+}
+
+// el-table-v2 虚拟滚动表格行高
+.el-table-v2 {
+  --el-table-v2-row-height: 40px;
+  
+  .el-table-v2__row {
+    height: 40px !important;
+  }
+  
+  .el-table-v2__cell {
+    padding: 8px 0;
+  }
+}

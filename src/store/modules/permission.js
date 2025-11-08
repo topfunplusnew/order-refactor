@@ -56,10 +56,10 @@ const usePermissionStore = defineStore(
   })
 
 // 遍历后台传来的路由字符串，转换为组件对象
-function filterAsyncRouter(asyncRouterMap, lastRouter = false, type = false) {
+function filterAsyncRouter(asyncRouterMap, lastRouter = false, type = false, ancestorNames = []) {
   return asyncRouterMap.filter(route => {
     if (type && route.children) {
-      route.children = filterChildren(route.children)
+      route.children = filterChildren(route.children, lastRouter, ancestorNames)
     }
     if (route.component) {
       // Layout ParentView 组件特殊处理
@@ -74,7 +74,19 @@ function filterAsyncRouter(asyncRouterMap, lastRouter = false, type = false) {
       }
     }
     if (route.children != null && route.children && route.children.length) {
-      route.children = filterAsyncRouter(route.children, route, type)
+      // 收集当前路由及其所有祖先的名称
+      const currentAncestorNames = [...ancestorNames]
+      if (route.name) {
+        currentAncestorNames.push(route.name)
+      }
+      // 确保子路由名称不与任何祖先路由名称重复
+      route.children = filterAsyncRouter(route.children, route, type, currentAncestorNames).map(child => {
+        // 如果子路由名称与任何祖先路由名称相同，则删除子路由的名称，避免冲突
+        if (child.name && currentAncestorNames.includes(child.name)) {
+          delete child.name
+        }
+        return child
+      })
     } else {
       delete route['children']
       delete route['redirect']
@@ -83,12 +95,23 @@ function filterAsyncRouter(asyncRouterMap, lastRouter = false, type = false) {
   })
 }
 
-function filterChildren(childrenMap, lastRouter = false) {
+function filterChildren(childrenMap, lastRouter = false, ancestorNames = []) {
   var children = []
+  // 收集当前父路由及其所有祖先的名称
+  const currentAncestorNames = [...ancestorNames]
+  if (lastRouter && lastRouter.name) {
+    currentAncestorNames.push(lastRouter.name)
+  }
   childrenMap.forEach(el => {
     el.path = lastRouter ? lastRouter.path + '/' + el.path : el.path
+    // 如果子路由名称与任何祖先路由名称相同，则删除子路由的名称，避免冲突
+    if (el.name && currentAncestorNames.includes(el.name)) {
+      delete el.name
+    }
     if (el.children && el.children.length && el.component === 'ParentView') {
-      children = children.concat(filterChildren(el.children, el))
+      // 如果当前元素有名称，将其添加到祖先名称列表中
+      const nextAncestorNames = el.name ? [...currentAncestorNames, el.name] : currentAncestorNames
+      children = children.concat(filterChildren(el.children, el, nextAncestorNames))
     } else {
       children.push(el)
     }
