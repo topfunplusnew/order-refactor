@@ -54,23 +54,26 @@ export function useColumnVisibility(options = {}) {
           // 后端返回结构：response.data.data
           const savedVisibility = response.data.data;
 
-          // 更新列的 visible 状态
-          if (Array.isArray(columns.value)) {
-            columns.value.forEach((col) => {
-              // 使用 col.key 作为字符串键来查找
-              const keyStr = String(col.key);
-              if (keyStr in savedVisibility) {
-                col.visible = savedVisibility[keyStr];
-              }
-            });
-          } else {
-            Object.keys(columns.value).forEach((key) => {
-              const col = columns.value[key];
-              const keyStr = String(col.key);
-              if (keyStr in savedVisibility) {
-                col.visible = savedVisibility[keyStr];
-              }
-            });
+          // 检查 savedVisibility 是否为有效对象
+          if (savedVisibility && typeof savedVisibility === "object") {
+            // 更新列的 visible 状态
+            if (Array.isArray(columns.value)) {
+              columns.value.forEach((col) => {
+                // 使用 col.key 作为字符串键来查找
+                const keyStr = String(col.key);
+                if (keyStr in savedVisibility) {
+                  col.visible = savedVisibility[keyStr];
+                }
+              });
+            } else if (columns.value && typeof columns.value === "object") {
+              Object.keys(columns.value).forEach((key) => {
+                const col = columns.value[key];
+                const keyStr = String(col.key);
+                if (keyStr in savedVisibility) {
+                  col.visible = savedVisibility[keyStr];
+                }
+              });
+            }
           }
         } catch (e) {
           console.error("解析保存的列显隐状态失败", e);

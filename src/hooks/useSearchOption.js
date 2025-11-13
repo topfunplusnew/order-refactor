@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { ref, isRef } from 'vue'
 import { ElMessage } from 'element-plus'
 
 /**
@@ -100,10 +100,13 @@ export function useSearchOption(options = {}) {
       return
     }
 
+    // 支持 ref 和 reactive 两种类型
+    const targetFormData = isRef(formData) ? formData.value : formData
+
     Object.keys(mapping).forEach((sourceField) => {
       const targetField = mapping[sourceField]
       if (row[sourceField] !== undefined) {
-        formData.value[targetField] = row[sourceField] ?? ''
+        targetFormData[targetField] = row[sourceField] ?? ''
       }
     })
   }

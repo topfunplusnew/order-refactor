@@ -126,7 +126,7 @@ getCookie()
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100%;
+  height: 100vh;
   background: linear-gradient(to right, #87CEEB, #4A90E2);
   position: relative;
 }

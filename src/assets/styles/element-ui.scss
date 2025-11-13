@@ -69,13 +69,59 @@
 // dropdown
 .el-dropdown-menu {
   a {
-    display: block
+    display: block;
   }
 }
 
 // fix date-picker ui bug in filter-item
 .el-range-editor.el-input__inner {
   display: inline-flex !important;
+  border-color: #000000 !important;
+}
+
+// 日期范围选择器边框
+.el-range-editor {
+  border-color: #000000 !important;
+  border: 1px solid #000000 !important;
+
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    border: 1px solid #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &.is-active {
+    border-color: #000000 !important;
+    border: 1px solid #000000 !important;
+
+    .el-input__wrapper {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &:hover {
+    border-color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  &:focus {
+    border-color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
 }
 
 // to fix el-date-picker css style
@@ -91,20 +137,121 @@
   display: none;
 }
 
-.el-dropdown .el-dropdown-link{
+.el-dropdown .el-dropdown-link {
   color: var(--el-color-primary) !important;
 }
-
 
 // ========================表格样式覆盖=======================
 // 调整表格行高
 .el-table {
   --el-table-row-height: 40px;
-  
+
   .el-table__body {
     tr {
       td {
         padding: 8px 0;
+      }
+    }
+  }
+
+  // 使用设计配置的表头字体大小和颜色 - 增强选择器优先级，覆盖 ruoyi.scss 中的样式
+  .el-table__header-wrapper,
+  .el-table__fixed-header-wrapper {
+    th {
+      font-size: var(--page-design-header-font-size, 14px) !important;
+      color: #000000 !important;
+      background-color: var(
+        --page-design-header-background-color,
+        #f8f8f9
+      ) !important;
+
+      .cell {
+        font-size: var(--page-design-header-font-size, 14px) !important;
+        color: #000000 !important;
+      }
+
+      // 覆盖 ruoyi.scss 中的固定字体大小和颜色
+      &[style*="font-size"] {
+        font-size: var(--page-design-header-font-size, 14px) !important;
+      }
+      &[style*="color"] {
+        color: #000000 !important;
+      }
+      &[style*="background-color"] {
+        background-color: var(
+          --page-design-header-background-color,
+          #f8f8f9
+        ) !important;
+      }
+    }
+  }
+
+  // 使用设计配置的单元格字体大小 - 增强选择器优先级
+  .el-table__body-wrapper {
+    td {
+      font-size: var(--page-design-cell-font-size, 14px) !important;
+      color: #000000 !important;
+
+      .cell {
+        font-size: var(--page-design-cell-font-size, 14px) !important;
+        color: #000000 !important;
+
+        // 确保单元格内所有文本元素都是黑色
+        * {
+          color: #000000 !important;
+        }
+
+        // 链接颜色
+        a {
+          color: #000000 !important;
+        }
+
+        // 标签颜色
+        .el-tag {
+          color: #000000 !important;
+        }
+      }
+    }
+  }
+
+  // 固定列样式 - 增强选择器优先级
+  .el-table__fixed,
+  .el-table__fixed-right {
+    .el-table__fixed-header-wrapper {
+      th {
+        font-size: var(--page-design-fixed-header-font-size, 14px) !important;
+        color: #000000 !important;
+
+        .cell {
+          font-size: var(--page-design-fixed-header-font-size, 14px) !important;
+          color: #000000 !important;
+        }
+      }
+    }
+    .el-table__fixed-body-wrapper {
+      td {
+        font-size: var(--page-design-fixed-cell-font-size, 14px) !important;
+        color: #000000 !important;
+
+        .cell {
+          font-size: var(--page-design-fixed-cell-font-size, 14px) !important;
+          color: #000000 !important;
+
+          // 确保固定列单元格内所有文本元素都是黑色
+          * {
+            color: #000000 !important;
+          }
+
+          // 链接颜色
+          a {
+            color: #000000 !important;
+          }
+
+          // 标签颜色
+          .el-tag {
+            color: #000000 !important;
+          }
+        }
       }
     }
   }
@@ -113,12 +260,593 @@
 // el-table-v2 虚拟滚动表格行高
 .el-table-v2 {
   --el-table-v2-row-height: 40px;
-  
+  color: #000000 !important;
+
   .el-table-v2__row {
     height: 40px !important;
+    color: #000000 !important;
   }
-  
+
   .el-table-v2__cell {
     padding: 8px 0;
+    font-size: var(--page-design-cell-font-size, 14px) !important;
+    color: #000000 !important;
+
+    // 确保单元格内所有文本元素都是黑色
+    * {
+      color: #000000 !important;
+    }
+
+    // 链接颜色
+    a {
+      color: #000000 !important;
+    }
+
+    // 标签颜色
+    .el-tag {
+      color: #000000 !important;
+    }
+  }
+
+  // 表头样式
+  .el-table-v2__header-row {
+    color: #000000 !important;
+
+    .el-table-v2__header-cell {
+      font-size: var(--page-design-header-font-size, 14px) !important;
+      color: #000000 !important;
+      background-color: var(
+        --page-design-header-background-color,
+        #f8f8f9
+      ) !important;
+
+      // 确保表头内所有文本元素都是黑色
+      * {
+        color: #000000 !important;
+      }
+    }
+  }
+
+  // 固定列样式
+  .el-table-v2__fixed-column {
+    color: #000000 !important;
+
+    .el-table-v2__header-cell {
+      font-size: var(--page-design-fixed-header-font-size, 14px) !important;
+      color: #000000 !important;
+      background-color: var(
+        --page-design-header-background-color,
+        #f8f8f9
+      ) !important;
+
+      // 确保固定列表头内所有文本元素都是黑色
+      * {
+        color: #000000 !important;
+      }
+    }
+    .el-table-v2__cell {
+      font-size: var(--page-design-fixed-cell-font-size, 14px) !important;
+      color: #000000 !important;
+
+      // 确保固定列单元格内所有文本元素都是黑色
+      * {
+        color: #000000 !important;
+      }
+
+      // 链接颜色
+      a {
+        color: #000000 !important;
+      }
+
+      // 标签颜色
+      .el-tag {
+        color: #000000 !important;
+      }
+    }
+  }
+}
+
+// ========================表单样式覆盖=======================
+// 使用设计配置的表单 Label 字体大小和颜色
+.el-form-item__label {
+  font-size: var(--page-design-label-font-size, 14px) !important;
+  color: #000000 !important;
+
+  // 确保 label 内所有文本元素都是黑色
+  * {
+    color: #000000 !important;
+  }
+}
+
+// 表单 label 包装器
+.el-form-item__label-wrap {
+  .el-form-item__label {
+    color: #000000 !important;
+  }
+}
+
+// 表单输入项文本颜色和边框 - 设置为纯黑色
+// 输入框
+.el-input {
+  .el-input__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+
+    &:focus {
+      border-color: #000000 !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+    }
+  }
+
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    .el-input__inner {
+      color: #000000 !important;
+    }
+  }
+
+  &.is-disabled {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+    }
+
+    .el-input__inner {
+      border-color: #000000 !important;
+    }
+  }
+}
+
+// 文本域
+.el-textarea {
+  .el-textarea__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+
+    &:focus {
+      border-color: #000000 !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+    }
+  }
+
+  &.is-disabled {
+    .el-textarea__inner {
+      border-color: #000000 !important;
+    }
+  }
+}
+
+// 选择器 - 使用更强的选择器确保边框为黑色
+.el-select {
+  border: 1px solid black;
+  border-radius: 4px;
+  .el-select__input {
+    color: #000000 !important;
+  }
+
+  .el-select__selected-item {
+    color: #000000 !important;
+  }
+
+  .el-input__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  // 针对 el-select 内部的所有 input 元素
+  .el-input {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+
+      &.is-focus {
+        border-color: #000000 !important;
+        border: 1px solid #000000 !important;
+        box-shadow: 0 0 0 1px #000000 inset !important;
+      }
+
+      &:hover {
+        border-color: #000000 !important;
+        border: 1px solid #000000 !important;
+        box-shadow: 0 0 0 1px #000000 inset !important;
+      }
+    }
+
+    .el-input__inner {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+    }
+  }
+
+  // 直接针对 wrapper
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    border: 1px solid #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:focus-within {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  // 针对 select 本身的状态
+  &.is-focus {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    .el-input .el-input__wrapper {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &.is-disabled {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+    }
+
+    .el-input .el-input__wrapper {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+    }
+  }
+
+  // 确保所有子元素的边框都是黑色
+  * {
+    &[class*="input__wrapper"] {
+      border-color: #000000 !important;
+      border: 1px solid #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+}
+
+// 更通用的选择器，确保所有 el-select 的边框都是黑色
+.el-select .el-input__wrapper,
+.el-select .el-input .el-input__wrapper,
+.el-select.is-focus .el-input__wrapper,
+.el-select.is-focus .el-input .el-input__wrapper,
+.el-select:hover .el-input__wrapper,
+.el-select:hover .el-input .el-input__wrapper,
+.el-select .el-input__wrapper.is-focus,
+.el-select .el-input .el-input__wrapper.is-focus,
+.el-select .el-input__wrapper:hover,
+.el-select .el-input .el-input__wrapper:hover {
+  border-color: #000000 !important;
+  border: 1px solid #000000 !important;
+  box-shadow: 0 0 0 1px #000000 inset !important;
+  --el-input-border-color: #000000 !important;
+  --el-input-hover-border-color: #000000 !important;
+  --el-input-focus-border-color: #000000 !important;
+}
+
+// 使用 CSS 变量覆盖 Element Plus 的默认边框颜色
+.el-select {
+  --el-input-border-color: #000000 !important;
+  --el-input-hover-border-color: #000000 !important;
+  --el-input-focus-border-color: #000000 !important;
+}
+
+// 日期选择器
+.el-date-editor {
+  border-color: #000000 !important;
+
+  .el-input__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  .el-range-input {
+    color: #000000 !important;
+  }
+
+  .el-range-separator {
+    color: #000000 !important;
+  }
+
+  &.is-active {
+    border-color: #000000 !important;
+
+    .el-input__wrapper {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &.is-disabled {
+    border-color: #000000 !important;
+
+    .el-input__wrapper {
+      border-color: #000000 !important;
+    }
+  }
+}
+
+// 时间选择器
+.el-time-picker {
+  .el-input__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &.is-disabled {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+    }
+  }
+}
+
+// 级联选择器
+.el-cascader {
+  .el-cascader__input {
+    color: #000000 !important;
+  }
+
+  .el-input__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &.is-disabled {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+    }
+  }
+}
+
+// 数字输入框
+.el-input-number {
+  .el-input__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &.is-disabled {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+    }
+  }
+}
+
+// 自动完成
+.el-autocomplete {
+  .el-input__inner {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  .el-input__wrapper {
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 1px #000000 inset !important;
+
+    &.is-focus {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+
+    &:hover {
+      border-color: #000000 !important;
+      box-shadow: 0 0 0 1px #000000 inset !important;
+    }
+  }
+
+  &.is-disabled {
+    .el-input__wrapper {
+      border-color: #000000 !important;
+    }
+  }
+}
+
+// 下拉菜单选项文本颜色
+.el-select-dropdown {
+  .el-select-dropdown__item {
+    color: #000000 !important;
+
+    &.selected {
+      color: #000000 !important;
+    }
+
+    &.hover {
+      color: #000000 !important;
+    }
+  }
+}
+
+// 级联选择器下拉菜单
+.el-cascader-menu {
+  .el-cascader-node {
+    color: #000000 !important;
+
+    &.is-active {
+      color: #000000 !important;
+    }
+  }
+}
+
+// 日期选择器下拉面板
+.el-picker-panel {
+  color: #000000 !important;
+
+  .el-date-picker__header-label {
+    color: #000000 !important;
+  }
+
+  .el-picker-panel__content {
+    .el-date-table {
+      td {
+        .el-date-table__cell {
+          color: #000000 !important;
+        }
+      }
+    }
+  }
+}
+
+// 使用设计配置的输入框大小 - 通过 CSS 变量控制
+.el-input {
+  // 根据配置的 inputSize 应用不同的样式
+  &[data-size="large"] {
+    --el-input-height: 40px;
+    font-size: 16px;
+  }
+
+  &[data-size="default"] {
+    --el-input-height: 32px;
+    font-size: 14px;
+  }
+
+  &[data-size="small"] {
+    --el-input-height: 24px;
+    font-size: 12px;
+  }
+}
+
+// 全局应用输入框大小配置
+:root[data-input-size="large"] {
+  .el-input__wrapper {
+    min-height: 40px !important;
+    font-size: 16px !important;
+  }
+
+  .el-input__inner {
+    font-size: 16px !important;
+  }
+}
+
+:root[data-input-size="default"] {
+  .el-input__wrapper {
+    min-height: 32px !important;
+    font-size: 14px !important;
+  }
+
+  .el-input__inner {
+    font-size: 14px !important;
+  }
+}
+
+:root[data-input-size="small"] {
+  .el-input__wrapper {
+    min-height: 24px !important;
+    font-size: 12px !important;
+  }
+
+  .el-input__inner {
+    font-size: 12px !important;
+  }
+}
+
+// 控制 placeholder 显示/隐藏
+:root[data-show-placeholder="false"] {
+  // 输入框 placeholder
+  .el-input__inner::placeholder {
+    color: transparent !important;
+  }
+
+  // 文本域 placeholder
+  .el-textarea__inner::placeholder {
+    color: transparent !important;
+  }
+
+  // 日期选择器 placeholder
+  .el-date-editor .el-input__inner::placeholder {
+    color: transparent !important;
   }
 }

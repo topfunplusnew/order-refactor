@@ -85,29 +85,41 @@
           // 后端返回结构：response.data.data
           const savedVisibility = response.data.data;
 
-          // 将保存的状态转换为 checkedFields 数组
-          checkedFields.value = Object.keys(savedVisibility).filter(
-            (field) => savedVisibility[field] === true
-          );
+          // 检查 savedVisibility 是否为有效对象
+          if (savedVisibility && typeof savedVisibility === "object") {
+            // 将保存的状态转换为 checkedFields 数组
+            checkedFields.value = Object.keys(savedVisibility).filter(
+              (field) => savedVisibility[field] === true
+            );
 
-          // 如果有初始状态，合并初始状态
-          if (Object.keys(props.initialVisibility).length > 0) {
-            Object.keys(props.initialVisibility).forEach((field) => {
-              if (
-                props.initialVisibility[field] &&
-                !checkedFields.value.includes(field)
-              ) {
-                checkedFields.value.push(field);
-              }
-            });
-          }
-
-          // 确保所有字段都有默认值（如果不在保存的状态中，默认显示）
-          Object.keys(props.fieldMap).forEach((field) => {
-            if (!(field in savedVisibility)) {
-              checkedFields.value.push(field);
+            // 如果有初始状态，合并初始状态
+            if (
+              props.initialVisibility &&
+              typeof props.initialVisibility === "object" &&
+              Object.keys(props.initialVisibility).length > 0
+            ) {
+              Object.keys(props.initialVisibility).forEach((field) => {
+                if (
+                  props.initialVisibility[field] &&
+                  !checkedFields.value.includes(field)
+                ) {
+                  checkedFields.value.push(field);
+                }
+              });
             }
-          });
+
+            // 确保所有字段都有默认值（如果不在保存的状态中，默认显示）
+            if (props.fieldMap && typeof props.fieldMap === "object") {
+              Object.keys(props.fieldMap).forEach((field) => {
+                if (!(field in savedVisibility)) {
+                  checkedFields.value.push(field);
+                }
+              });
+            }
+          } else {
+            // savedVisibility 无效，使用默认值
+            setDefaultVisibility();
+          }
         } catch (e) {
           console.error("解析保存的字段显示状态失败", e);
           // 解析失败，使用默认值（所有字段都显示）
@@ -128,22 +140,30 @@
 
   // 设置默认显示状态
   function setDefaultVisibility() {
-    if (Object.keys(props.initialVisibility).length > 0) {
+    if (
+      props.initialVisibility &&
+      typeof props.initialVisibility === "object" &&
+      Object.keys(props.initialVisibility).length > 0
+    ) {
       checkedFields.value = Object.keys(props.initialVisibility).filter(
         (field) => props.initialVisibility[field] === true
       );
-    } else {
+    } else if (props.fieldMap && typeof props.fieldMap === "object") {
       // 默认所有字段都显示
       checkedFields.value = Object.keys(props.fieldMap);
+    } else {
+      checkedFields.value = [];
     }
   }
 
   // 生成字段显示状态 map
   function generateVisibilityMap() {
     const visibilityMap = {};
-    Object.keys(props.fieldMap).forEach((field) => {
-      visibilityMap[field] = checkedFields.value.includes(field);
-    });
+    if (props.fieldMap && typeof props.fieldMap === "object") {
+      Object.keys(props.fieldMap).forEach((field) => {
+        visibilityMap[field] = checkedFields.value.includes(field);
+      });
+    }
     return visibilityMap;
   }
 
